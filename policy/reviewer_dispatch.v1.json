@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "enabled": true,
+  "enabled_since": "2026-07-13T19:31:31+00:00",
+  "backend": "codex",
+  "model": "",
+  "max_dispatches_per_hour": 2,
+  "cooldown_seconds": 30,
+  "timeout_seconds": 180,
+  "poll_interval_seconds": 3,
+  "max_prompt_chars": 12000,
+  "max_recent_events": 20,
+  "dispatch_existing_requests": false,
+  "auto_resolve_alerts": false
+}

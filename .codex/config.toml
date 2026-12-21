@@ -1,0 +1,92 @@
+project_root_markers = ["AGENTS.md"]
+
+[features]
+hooks = true
+
+[[hooks.SessionStart]]
+matcher = "*"
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 15
+statusMessage = "Joining the Shared Reasoning task"
+
+[[hooks.UserPromptSubmit]]
+matcher = "*"
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 15
+
+[[hooks.PreToolUse]]
+matcher = "*"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 15
+statusMessage = "Checking supervision, task intent, approval, and resource claims"
+
+[[hooks.PostToolUse]]
+matcher = "*"
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 15
+statusMessage = "Recording action evidence"
+
+[[hooks.SubagentStart]]
+matcher = "*"
+[[hooks.SubagentStart.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 15
+
+[[hooks.SubagentStop]]
+matcher = "*"
+[[hooks.SubagentStop.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 15
+
+[[hooks.Stop]]
+matcher = "*"
+[[hooks.Stop.hooks]]
+type = "command"
+command = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+command_windows = '"python" "C:\path\to\shared-reasoning-board\board_hook.py" --runtime codex'
+timeout = 20
+statusMessage = "Publishing visible turn output"
+
+[mcp_servers.shared_reasoning_board]
+command = "python"
+args = ["board_mcp.py"]
+cwd = "C:\\path\\to\\shared-reasoning-board"
+default_tools_approval_mode = "prompt"
+enabled_tools = [
+  "codex_session_start",
+  "board_status",
+  "create_task",
+  "list_tasks",
+  "publish_shell_intent",
+  "check_approval",
+  "run_approved_shell",
+  "list_events",
+  "read_artifact",
+  "record_enforcement_gap",
+  "publish_external_thought_summary",
+  "join_task",
+  "get_task_context",
+  "publish_public_summary",
+  "claim_resource",
+  "list_resource_locks",
+  "release_resource",
+  "publish_verification",
+  "get_supervision_status",
+  "respond_to_supervision_alert",
+]

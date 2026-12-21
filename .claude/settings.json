@@ -1,0 +1,135 @@
+{
+  "showThinkingSummaries": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 15,
+            "statusMessage": "Joining the Shared Reasoning task"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "MessageDisplay": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 15,
+            "statusMessage": "Checking task intent, approval, and resource claims"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 20,
+            "statusMessage": "Publishing visible turn output"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["C:\\path\\to\\shared-reasoning-board\\board_hook.py", "--runtime", "claude_code"],
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+.board/
+artifacts/
+ui/board_snapshot.html
+__pycache__/
+.pytest_cache/
+*.pyc
+.claude/settings.local.json

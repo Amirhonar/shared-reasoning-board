@@ -1,0 +1,38 @@
+{
+  "adapter": "claude-code",
+  "version": "0.1",
+  "status": "implemented-local-contract",
+  "mode": "external-cooperative",
+  "purpose": "Coordinate Claude Code visible work through the shared reasoning board without claiming private chain-of-thought or hidden prompt access.",
+  "current_proven_level": "L0",
+  "best_effort_configured_level": "L1",
+  "hard_enforcement_level": null,
+  "preferred_surface": "board CLI or MCP if available",
+  "required_events": [
+    "adapter_session_started",
+    "external_thought_summary",
+    "intent_to_act",
+    "policy_blocked_intent",
+    "tool_call_started",
+    "tool_call_finished",
+    "result_evaluation",
+    "adapter_enforcement_gap"
+  ],
+  "commands": {
+    "status": "python board.py adapter claude-code status",
+    "session_start": "python board.py adapter claude-code session-start --task TASK_ID",
+    "visible_summary": "python board.py adapter claude-code visible-summary --task TASK_ID --summary \"...\"",
+    "shell_intent": "python board.py adapter claude-code shell-intent --task TASK_ID --reason \"...\" -- COMMAND...",
+    "gap": "python board.py adapter claude-code gap --surface SURFACE --expected-control EXPECTED --observed-behavior OBSERVED --impact IMPACT"
+  },
+  "reasoning_boundary": {
+    "private_chain_of_thought_access": false,
+    "backend_prompt_access": false,
+    "visible_external_reasoning_summaries_supported": true
+  },
+  "approval_boundary": {
+    "agent_can_request_approval": true,
+    "agent_can_grant_approval": false,
+    "approval_tool_exposed": false
+  }
+}

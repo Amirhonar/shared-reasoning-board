@@ -1,0 +1,132 @@
+{
+  "adapter": "codex",
+  "version": "0.2",
+  "status": "implemented",
+  "mode": "MCP-cooperative",
+  "purpose": "Coordinate Codex-visible work through the shared reasoning board without claiming access to private reasoning.",
+  "current_proven_level": "L1",
+  "best_effort_configured_level": "L2",
+  "mcp_cooperative_path": "proven",
+  "hard_enforcement_level": null,
+  "preferred_surface": "shared_reasoning_board MCP server",
+  "fallback_surface": "board CLI adapter",
+  "mcp": {
+    "server": "shared_reasoning_board",
+    "approval_tool_exposed": false,
+    "workflow_tools": [
+      "codex_session_start",
+      "board_status",
+      "create_task",
+      "publish_shell_intent",
+      "check_approval",
+      "run_approved_shell",
+      "list_events",
+      "read_artifact",
+      "record_enforcement_gap",
+      "publish_external_thought_summary"
+    ]
+  },
+  "enforcement_levels": {
+    "L0": "Instructions only",
+    "L1": "Board-run path available and used",
+    "L2": "Best-effort hooks active",
+    "L3": "Adapter-hosted shell, direct shell unavailable to the agent",
+    "L4": "Sandbox or OS policy prevents direct execution except through adapter"
+  },
+  "required_publications": {
+    "session_start": {
+      "event_type": "adapter_session_started",
+      "produced_by": [
+        "board.py adapter codex session-start --task TASK_ID",
+        "shared_reasoning_board.codex_session_start"
+      ]
+    },
+    "before_shell_action": {
+      "event_type": "intent_to_act",
+      "required_payload_fields": [
+        "action_type",
+        "command",
+        "command_args",
+        "reason",
+        "risk",
+        "expected_output",
+        "requires_approval",
+        "enforcement_level",
+        "hard_enforcement"
+      ]
+    },
+    "during_shell_action": {
+      "event_type": "tool_call_started",
+      "produced_by": [
+        "board.py run",
+        "shared_reasoning_board.run_approved_shell"
+      ]
+    },
+    "after_shell_action": {
+      "event_type": "tool_call_finished",
+      "required_payload_fields": [
+        "action_type",
+        "command",
+        "cwd",
+        "exit_code",
+        "runner_exit",
+        "stdout_chars",
+        "stderr_chars",
+        "artifact_refs"
+      ]
+    },
+    "gap": {
+      "event_type": "adapter_enforcement_gap",
+      "required_payload_fields": [
+        "surface",
+        "expected_control",
+        "observed_behavior",
+        "impact",
+        "recommended_level"
+      ]
+    }
+  },
+  "states": [
+    "idle",
+    "session_started",
+    "intent_published",
+    "waiting_for_approval",
+    "approved",
+    "running_via_board",
+    "finished",
+    "blocked",
+    "rejected",
+    "enforcement_gap",
+    "error"
+  ],
+  "mcp_shell_lifecycle": [
+    "codex_session_start",
+    "create_task_or_select_existing_task",
+    "publish_shell_intent",
+    "wait_for_external_human_approval",
+    "check_approval",
+    "run_approved_shell",
+    "read_artifact",
+    "list_events",
+    "final_report"
+  ],
+  "reasoning_boundary": {
+    "private_chain_of_thought_access": false,
+    "backend_prompt_access": false,
+    "visible_external_reasoning_summaries_supported": true,
+    "external_summary_event_type": "external_thought_summary"
+  },
+  "non_goals": [
+    "private_chain_of_thought",
+    "hidden_system_prompts",
+    "backend_prompts",
+    "encrypted_reasoning_items",
+    "model_activations",
+    "full_internal_planning_state"
+  ],
+  "repeatable_smoke": {
+    "command": "python board.py adapter codex smoke-mcp",
+    "last_verified_task_id": "task_0cecb73c2551",
+    "last_verified_runner_exit": 0
+  }
+}

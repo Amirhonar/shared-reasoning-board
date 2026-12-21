@@ -1,0 +1,89 @@
+{
+  "contract": "shared_reasoning_adapter",
+  "version": "0.1",
+  "status": "draft",
+  "purpose": "Define the minimum external coordination behavior expected from any agent adapter without requiring private chain-of-thought access.",
+  "required_boundaries": {
+    "private_chain_of_thought_access": false,
+    "backend_prompt_access": false,
+    "approval_tool_exposed_to_agent": false,
+    "approval_authority": "human_or_external_supervisor"
+  },
+  "required_surfaces": {
+    "session_start": {
+      "event_type": "adapter_session_started",
+      "required_payload_fields": [
+        "adapter",
+        "adapter_version",
+        "mode",
+        "preferred_surface",
+        "reasoning_boundary",
+        "approval_boundary"
+      ]
+    },
+    "external_reasoning_summary": {
+      "event_type": "external_thought_summary",
+      "required_when_available": true,
+      "private_chain_of_thought": false
+    },
+    "intent": {
+      "event_type": "intent_to_act",
+      "required_before_controlled_action": true,
+      "required_payload_fields": [
+        "action_type",
+        "reason",
+        "risk",
+        "expected_output",
+        "requires_approval",
+        "policy"
+      ]
+    },
+    "policy_block": {
+      "event_type": "policy_blocked_intent",
+      "required_when_policy_blocks_request": true
+    },
+    "action_started": {
+      "event_type": "tool_call_started",
+      "required_when_action_executes": true
+    },
+    "action_finished": {
+      "event_type": "tool_call_finished",
+      "required_when_action_executes": true,
+      "required_payload_fields": [
+        "runner_exit",
+        "exit_code",
+        "artifact_refs"
+      ]
+    },
+    "result_evaluation": {
+      "event_type": "result_evaluation",
+      "required_after_verifiable_action": true
+    },
+    "enforcement_gap": {
+      "event_type": "adapter_enforcement_gap",
+      "required_when_action_cannot_be_intercepted": true
+    }
+  },
+  "minimum_lifecycle": [
+    "adapter_session_started",
+    "intent_to_act",
+    "human_or_external_approval",
+    "policy_check",
+    "tool_call_started",
+    "tool_call_finished",
+    "result_evaluation",
+    "audit_replay"
+  ],
+  "enforcement_levels": {
+    "L0": "Instructions only",
+    "L1": "Board-run path available and used",
+    "L2": "Best-effort hooks active",
+    "L3": "Adapter-hosted action surface, direct action unavailable to the agent",
+    "L4": "Sandbox or OS policy prevents direct execution except through adapter"
+  },
+  "adapter_specific_extensions": {
+    "codex": "adapter_contracts/codex_adapter_contract.v0.2.json",
+    "claude_code": "adapter_contracts/claude_code_adapter_contract.v0.1.json",
+    "antigravity": "adapter_contracts/antigravity_adapter_contract.v0.1.json"
+  }
+}

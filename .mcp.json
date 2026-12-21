@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "shared_reasoning_board": {
+      "command": "python",
+      "args": ["C:\\path\\to\\shared-reasoning-board\\board_mcp.py"],
+      "env": {}
+    }
+  }
+}

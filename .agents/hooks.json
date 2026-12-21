@@ -1,0 +1,17 @@
+{
+  "shared-reasoning-board": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python shared_reasoning_board_hook.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

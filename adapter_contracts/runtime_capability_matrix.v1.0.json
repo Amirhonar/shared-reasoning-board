@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "reasoning_boundary": {
+    "private_chain_of_thought_access": false,
+    "backend_prompt_access": false,
+    "encrypted_reasoning_access": false,
+    "visible_output_capture": true,
+    "visible_thinking_capture": true,
+    "public_summary_protocol": true
+  },
+  "approval_boundary": {
+    "agent_can_request": true,
+    "agent_can_grant": false,
+    "approval_tool_exposed": false
+  },
+  "supervision": {
+    "visible_thinking_analysis": "deterministic task/session policy engine",
+    "agent_can_respond": true,
+    "agent_can_resolve_alert": false,
+    "human_resolution_required": true,
+    "codex_claude_hook_blocking": true,
+    "antigravity_hook_blocking": true,
+    "peer_review_request_events": true,
+    "automatic_model_dispatch": true,
+    "automatic_dispatch_backend": "codex",
+    "automatic_dispatch_enabled_by_default": false,
+    "reviewer_can_resolve_alert": false,
+    "reviewer_evidence": "bounded-public-board-records-only"
+  },
+  "runtimes": {
+    "codex": {
+      "installed_version": "0.144.0-alpha.4",
+      "mcp": "configured-and-cli-verified",
+      "automatic_capture": "lifecycle-hooks-visible-transcript-events-and-confirmed-ui-thinking-summaries",
+      "pre_action_control": "hook-guarded-supported-tools",
+      "hard_enforcement": false,
+      "known_limit": "Codex documents incomplete interception for unified_exec and non-hook tool paths",
+      "trust_required": "Review project hooks with /hooks when prompted"
+    },
+    "claude_code": {
+      "installed_version": "2.1.207",
+      "mcp": "configured-and-live-verified",
+      "automatic_capture": "lifecycle-hooks-message-display-visible-transcript-text-and-nonempty-thinking-summaries",
+      "visible_thinking_status": "live-match-confirmed-in-interactive-tui",
+      "pre_action_control": "pretooluse-shell-file-and-write-mcp",
+      "hard_enforcement": false,
+      "known_limit": "Non-interactive print mode returned empty signed thinking stubs; interactive TUI mode provided plaintext summaries. Project customizations can be disabled by alternate launch modes",
+      "trust_required": "Approve the project MCP server when prompted"
+    },
+    "antigravity": {
+      "installed_version": "2.1.4",
+      "mcp": "configured-and-live-verified",
+      "automatic_capture": "synchronous-pretool-visible-thinking-ingestion-plus-read-only-brain-artifact-watcher",
+      "pre_action_control": "workspace-pretooluse-native-allow-deny-gate",
+      "hard_enforcement": false,
+      "known_limit": "Workspace customization hooks can be disabled or bypassed outside the configured workspace and are not an OS sandbox",
+      "trust_required": "Workspace hook loaded and native deny live-verified; reload after configuration changes"
+    }
+  }
+}

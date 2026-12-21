@@ -1,0 +1,40 @@
+{
+  "version": "0.1",
+  "default_decision": "requires_exact_approval",
+  "blocked_executables": [
+    "del",
+    "erase",
+    "format",
+    "rd",
+    "rmdir",
+    "rm",
+    "remove-item"
+  ],
+  "blocked_command_patterns": [
+    "git reset --hard*",
+    "git clean *",
+    "*Remove-Item* -Recurse*",
+    "*Remove-Item* -Force*",
+    "* rm -rf *",
+    "cmd /c del *",
+    "cmd /c rmdir *",
+    "powershell* Remove-Item *"
+  ],
+  "sensitive_path_patterns": [
+    "*\\.ssh\\*",
+    "*\\.aws\\*",
+    "*\\.azure\\*",
+    "*\\.gcloud\\*",
+    "*id_rsa*",
+    "*credentials*",
+    "*secrets*"
+  ],
+  "allowed_readonly_executables": [
+    "python",
+    "git",
+    "rg",
+    "get-content",
+    "get-childitem"
+  ],
+  "max_timeout_seconds": 300
+}

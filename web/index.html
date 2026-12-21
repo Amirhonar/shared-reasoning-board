@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Reasoning Board</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Shared Reasoning Board</h1>
+      <p id="project-root">Connecting to the local service...</p>
+    </div>
+    <div class="connection"><span id="connection-dot"></span><span id="connection-label">Connecting</span></div>
+  </header>
+
+  <nav class="tabs" aria-label="Board views">
+    <button class="tab active" data-view="timeline">Timeline</button>
+    <button class="tab" data-view="approvals">Approvals <span id="approval-badge">0</span></button>
+    <button class="tab" data-view="supervision">Supervision <span id="supervision-badge">0</span></button>
+    <button class="tab" data-view="agents">Agents</button>
+    <button class="tab" data-view="resources">Resources</button>
+  </nav>
+
+  <main>
+    <section class="stats" aria-label="Board overview">
+      <div><span>Tasks</span><strong id="stat-tasks">0</strong></div>
+      <div><span>Events</span><strong id="stat-events">0</strong></div>
+      <div><span>Pending</span><strong id="stat-pending">0</strong></div>
+      <div><span>Live agents</span><strong id="stat-bindings">0</strong></div>
+      <div><span>Locks</span><strong id="stat-locks">0</strong></div>
+      <div><span>Artifacts</span><strong id="stat-artifacts">0</strong></div>
+    </section>
+
+    <section id="view-timeline" class="view active">
+      <aside class="task-pane">
+        <div class="section-heading">
+          <h2>Tasks</h2>
+          <button id="new-task" class="secondary">New task</button>
+        </div>
+        <div id="task-list" class="task-list"></div>
+      </aside>
+      <section class="timeline-pane">
+        <div class="section-heading">
+          <div>
+            <h2 id="timeline-title">All activity</h2>
+            <p id="timeline-subtitle">Visible outputs, intents, actions, and evidence</p>
+          </div>
+          <select id="event-filter" aria-label="Filter event type">
+            <option value="">All events</option>
+            <option value="agent_visible_thinking">Visible thinking</option>
+            <option value="agent_visible_output">Visible output</option>
+            <option value="intent_to_act">Intent</option>
+            <option value="tool_call_started">Action started</option>
+            <option value="tool_call_finished">Action result</option>
+            <option value="artifact_observed">Artifact</option>
+            <option value="reasoning_fields_excluded">Excluded internals</option>
+          </select>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </section>
+
+    <section id="view-approvals" class="view single-pane">
+      <div class="section-heading">
+        <div><h2>Human review</h2><p>Exact actions waiting for an external decision</p></div>
+      </div>
+      <div id="approval-list" class="approval-list"></div>
+    </section>
+
+    <section id="view-agents" class="view single-pane">
+      <div class="section-heading">
+        <div><h2>Runtime adapters</h2><p>Installed surfaces, active bindings, and honest enforcement levels</p></div>
+      </div>
+      <div id="agent-list" class="agent-grid"></div>
+      <h3>Active task bindings</h3>
+      <div class="table-wrap"><table><thead><tr><th>Agent</th><th>Task</th><th>Workspace</th><th>Session</th><th>Last seen</th></tr></thead><tbody id="binding-rows"></tbody></table></div>
+    </section>
+
+    <section id="view-supervision" class="view single-pane">
+      <div class="supervision-grid">
+        <section>
+          <div class="section-heading"><div><h2>Open alerts</h2><p>Detected conflicts awaiting a human decision</p><p id="reviewer-status" class="reviewer-status">Loading reviewer status...</p></div></div>
+          <div id="supervision-alert-list" class="supervision-list"></div>
+        </section>
+        <section>
+          <div class="section-heading"><div><h2>Policies</h2><p>Active scope and intervention boundaries</p></div><button id="new-policy" class="secondary">New policy</button></div>
+          <div id="supervision-policy-list" class="supervision-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-resources" class="view single-pane">
+      <div class="resource-grid">
+        <section>
+          <div class="section-heading"><h2>Resource locks</h2></div>
+          <div id="lock-list" class="resource-list"></div>
+        </section>
+        <section>
+          <div class="section-heading"><h2>Artifacts</h2></div>
+          <div id="artifact-list" class="resource-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="event-dialog">
+    <div class="dialog-heading"><h2 id="dialog-title">Event</h2><button id="dialog-close" aria-label="Close">Close</button></div>
+    <pre id="dialog-content"></pre>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
